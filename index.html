@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reptiles UAV</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Reptiles UAV – FPV drones, aerial visuals, and UAV experimentation." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --bg-alt: #151515;
+      --card: #1c1c1c;
+      --accent-orange: #d67b33;
+      --accent-orange-soft: #b46329;
+      --accent-green: #3c7a3a;
+      --text-main: #f4e6d6;
+      --text-muted: #a89d90;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.7);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --transition-fast: 0.18s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, #383226 0, transparent 60%),
+        radial-gradient(circle at bottom right, #222015 0, transparent 55%),
+        var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 4px 20px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-initials {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #3c3c3c 0, #0d0d0d 60%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-subtle);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .brand-name {
+      font-family: "Oswald", system-ui, sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 4px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-orange));
+      transition: width var(--transition-fast);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO */
+
+    .hero {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-left {
+      padding: 24px 22px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at top left, rgba(214, 123, 51, 0.13) 0, transparent 65%),
+        radial-gradient(circle at bottom right, rgba(60, 122, 58, 0.13) 0, transparent 55%),
+        rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 12px rgba(60, 122, 58, 0.9);
+    }
+
+    .hero-title {
+      font-family: "Oswald", system-ui, sans-serif;
+      font-size: clamp(2.4rem, 4vw, 2.9rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-title .accent {
+      color: var(--accent-orange);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      max-width: 32rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+      background: none;
+      color: var(--text-main);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-soft));
+      color: #120c07;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.8);
+    }
+
+    .btn-ghost {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.45);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(214, 123, 51, 0.6);
+      color: var(--text-main);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta span::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(214, 123, 51, 0.7), rgba(60, 122, 58, 0.0));
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-logo-card {
+      background: #14110f;
+      border-radius: 26px;
+      border: 1px solid rgba(0, 0, 0, 0.9);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.9);
+      padding: 18px 18px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-logo-card::before {
+      /* subtle grime / texture overlay */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.2), transparent),
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.06), transparent 60%);
+      mix-blend-mode: soft-light;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .hero-logo-inner {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: radial-gradient(circle at top, #3a311f 0, #17130e 55%, #0e0b08 100%);
+      padding: 22px 22px 20px;
+    }
+
+    .hero-logo-inner img {
+      margin: 0 auto;
+      max-width: 320px;
+    }
+
+    .hero-note {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-note span {
+      opacity: 0.85;
+    }
+
+    .hero-tagline {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-green);
+      white-space: nowrap;
+    }
+
+    /* SECTION SHARED */
+
+    section {
+      margin-top: 46px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: "Oswald", system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .section-title span {
+      color: var(--accent-orange);
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 26rem;
+    }
+
+    /* ABOUT */
+
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .about-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 20px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .about-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .about-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .about-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .about-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .about-item span {
+      display: block;
+    }
+
+    .about-item-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      color: #746a5d;
+      margin-bottom: 2px;
+    }
+
+    .about-item-value {
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    /* SERVICES / WHAT I DO */
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 14px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-tag {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #746a5d;
+    }
+
+    .service-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 123, 51, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+
+    .service-title {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .service-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .service-note {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #746a5d;
+    }
+
+    /* GALLERY PLACEHOLDER */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background:
+        linear-gradient(135deg, rgba(214, 123, 51, 0.14), rgba(60, 122, 58, 0.12)),
+        #111;
+      min-height: 110px;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      position: relative;
+    }
+
+    .gallery-item::before {
+      content: "Upcoming Footage";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(0, 0, 0, 0.75);
+      background: rgba(244, 230, 214, 0.78);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .gallery-caption {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 4px 8px;
+      border-radius: 999px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 0.78rem;
+    }
+
+    /* CONTACT */
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
+    }
+
+    .contact-card,
+    .contact-side {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 16px 16px 18px;
+    }
+
+    .contact-card h3,
+    .contact-side h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .contact-card p,
+    .contact-side p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #746a5d;
+    }
+
+    .field input,
+    .field textarea {
+      font: inherit;
+      font-size: 0.86rem;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.7);
+      color: var(--text-main);
+      outline: none;
+      resize: vertical;
+      min-height: 40px;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #6e6459;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: rgba(214, 123, 51, 0.7);
+      box-shadow: 0 0 0 1px rgba(214, 123, 51, 0.3);
+    }
+
+    .contact-footnote {
+      font-size: 0.75rem;
+      color: #736b61;
+      margin-top: 4px;
+    }
+
+    .social-links {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .social-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .social-pill span {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .badge-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(214, 123, 51, 0.18);
+      border: 1px solid rgba(214, 123, 51, 0.55);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-orange);
+      margin-bottom: 6px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    footer span {
+      opacity: 0.9;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-left {
+        order: 2;
+      }
+      .hero-right {
+        order: 1;
+      }
+      .about,
+      .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        row-gap: 6px;
+      }
+      .hero-left {
+        padding: 18px 16px;
+      }
+      .hero-logo-inner img {
+        max-width: 260px;
+      }
+      .services {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .field-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand-mark">
+        <div class="brand-initials">RU</div>
+        <div class="brand-name">Reptiles UAV Studio</div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#what-i-do">What I Do</a>
+        <a href="#gallery">Reel</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-left">
+          <div class="hero-kicker">
+            <span class="dot"></span>
+            <span>FPV &amp; UAV visuals</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="accent">Reptiles UAV</span>
+            <span>Aerial Chaos, Controlled.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Solo pilot building <strong>low-level, high-energy FPV</strong> shots and experimental UAV projects.
+            This page is the home base for everything under the <strong>Reptile</strong> banner.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Book a Flight</a>
+            <a href="#gallery" class="btn btn-ghost">View Reel Placeholder</a>
+          </div>
+
+          <div class="hero-meta">
+            <span>FPV • UAV • Tech</span>
+            <span>Miami &amp; Beyond</span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-logo-card">
+            <div class="hero-logo-inner">
+              <!-- Replace the src with your actual logo file name -->
+              <img src="BD382544-1FC3-405F-BDCB-7A0A38B19C5E.png" alt="Reptiles UAV logo" />
+            </div>
+            <div class="hero-note">
+              <span>Primary mark for all branding, merch, and media.</span>
+              <span class="hero-tagline">Reptile | UAV</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="section-header">
+          <h2 class="section-title"><span>//</span> About</h2>
+          <p class="section-sub">
+            Reptiles UAV is a one-man laboratory for drones, FPV, and whatever other flying nonsense needs testing.
+            No corporate gloss — just skill, curiosity, and throttle.
+          </p>
+        </div>
+
+        <div class="about">
+          <div class="about-card">
+            <h3>The idea behind Reptiles UAV</h3>
+            <p>
+              Built from a mix of <strong>electronics, aviation obsession, and reptile-level focus</strong>,
+              Reptiles UAV is where experimental builds and aerial visuals live.
+              From low swoops over city lights to mountain dives, this brand exists to capture motion that feels alive.
+            </p>
+
+            <div class="about-keywords">
+              <span class="pill">FPV Freestyle</span>
+              <span class="pill">Cinematic Tracking</span>
+              <span class="pill">Custom Builds</span>
+              <span class="pill">First-Person View</span>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <div class="about-grid">
+              <div class="about-item">
+                <span class="about-item-label">Pilot</span>
+                <span class="about-item-value">Reptile (Solo Operator)</span>
+              </div>
+              <div class="about-item">
+                <span class="about-item-label">Base</span>
+                <span class="about-item-value">Miami, Florida</span>
+              </div>
+              <div class="about-item">
+                <span class="about-item-label">Focus</span>
+                <span class="about-item-value">FPV drones &amp; UAV experiments</span>
+              </div>
+              <div class="about-item">
+                <span class="about-item-label">Status</span>
+                <span class="about-item-value">Building the fleet &amp; portfolio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHAT I DO -->
+      <section id="what-i-do">
+        <div class="section-header">
+          <h2 class="section-title"><span>//</span> What I Do</h2>
+          <p class="section-sub">
+            This isn’t a full production house yet. Think of Reptiles UAV as a focused, technical
+            pilot you can plug into your ideas, shoots, and experiments.
+          </p>
+        </div>
+
+        <div class="services">
+          <div class="service-card">
+            <div class="service-tag">01</div>
+            <div class="service-icon">🎥</div>
+            <h3 class="service-title">FPV &amp; Aerial Shots</h3>
+            <p class="service-desc">
+              Low-altitude tracking, reveals, dives, and dynamic passes that feel fast, close, and real.
+              Perfect for socials, promos, and future reels.
+            </p>
+            <div class="service-note">Short bursts • High impact</div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-tag">02</div>
+            <div class="service-icon">🛠️</div>
+            <h3 class="service-title">Experimental UAV Builds</h3>
+            <p class="service-desc">
+              Custom drone builds, tuning, and test flights. If it’s weird, overpowered,
+              or barely legal in thrust-to-weight, it fits here.
+            </p>
+            <div class="service-note">Prototype friendly zone</div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-tag">03</div>
+            <div class="service-icon">⚡</div>
+            <h3 class="service-title">Brand &amp; Collab Flights</h3>
+            <p class="service-desc">
+              Want Reptiles UAV visuals attached to your brand, event, or project?
+              This is the slot for collabs, logos on drones, and shared chaos.
+            </p>
+            <div class="service-note">DM for concepts</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY / REEL PLACEHOLDER -->
+      <section id="gallery">
+        <div class="section-header">
+          <h2 class="section-title"><span>//</span> Reel &amp; Media</h2>
+          <p class="section-sub">
+            This section will eventually hold embedded FPV clips, stills, and edits. For now,
+            it’s a parking spot waiting on your first official Reptiles UAV reel.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <div class="gallery-caption">Urban line-of-sight &amp; FPV freestyle</div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-caption">Coastal runs and sunrise passes</div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-caption">Mountains, trees, &amp; sketchy gaps</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="section-header">
+          <h2 class="section-title"><span>//</span> Contact</h2>
+          <p class="section-sub">
+            Have a concept, a location, or just want to talk drones?
+            Use the form or hit the socials and we’ll figure out what Reptiles UAV can do for it.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-card">
+            <h3>Send a Signal</h3>
+            <p>
+              This form doesn’t send anywhere yet — once you hook it to an email service or form handler,
+              it becomes your official inbound channel.
+            </p>
+
+            <form>
+              <div class="field-row">
+                <label class="field">
+                  Name
+                  <input type="text" placeholder="Who am I talking to?" />
+                </label>
+                <label class="field">
+                  Email
+                  <input type="email" placeholder="Where do I reply?" />
+                </label>
+              </div>
+
+              <label class="field">
+                Project / Idea
+                <input type="text" placeholder="Shoot, event, collab, or just vibes?" />
+              </label>
+
+              <label class="field">
+                Message
+                <textarea rows="4" placeholder="Drop some details. Location, dates, what you want to capture, etc."></textarea>
+              </label>
+
+              <button type="button" class="btn btn-primary">Not wired yet</button>
+              <div class="contact-footnote">
+                Once you’re ready, connect this button to your email system (Formspree, Netlify forms, etc.).
+              </div>
+            </form>
+          </div>
+
+          <div class="contact-side">
+            <div class="badge-highlight">
+              <span>Direct Channels</span>
+            </div>
+            <h3>Social &amp; Handles</h3>
+            <p>
+              Plug in your real links and this page becomes the hub that every platform points back to.
+            </p>
+
+            <div class="social-links">
+              <!-- Replace # with your actual links -->
+              <a class="social-pill" href="#" target="_blank" rel="noreferrer">
+                <span>Instagram</span> @reptilesuav
+              </a>
+              <a class="social-pill" href="#" target="_blank" rel="noreferrer">
+                <span>YouTube</span> Reptiles UAV
+              </a>
+              <a class="social-pill" href="mailto:youremail@example.com">
+                <span>Email</span> youremail@example.com
+              </a>
+            </div>
+
+            <p class="contact-footnote" style="margin-top:14px;">
+              Update the handles, logo file name, and copy whenever the brand evolves.
+              This page is meant to grow with the pilot.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Reptiles UAV. All rights reserved.</span>
+      <span>Built for throttle junkies &amp; flying reptiles.</span>
+    </footer>
+  </div>
+
+  <script>
+    // auto-update year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
